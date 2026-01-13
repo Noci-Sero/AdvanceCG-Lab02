@@ -81,67 +81,6 @@ static MeshGL buildIndexedMesh(const std::vector<float>& positions, const std::v
     return m;
 }
 
-// static MeshGL makeTriangle()
-// {
-//     // CCW triangle
-//     std::vector<float> pos = {
-//         -0.6f, -0.5f, 0.0f,
-//          0.6f, -0.5f, 0.0f,
-//          0.0f,  0.6f, 0.0f
-//     };
-//     std::vector<unsigned int> idx = { 0, 1, 2 };
-//     return buildIndexedMesh(pos, idx);
-// }
-
-// static MeshGL makeQuad()
-// {
-//     // Two triangles: (0,1,2) + (0,2,3)
-//     std::vector<float> pos = {
-//         -0.6f, -0.5f, 0.0f,  // 0
-//          0.6f, -0.5f, 0.0f,  // 1
-//          0.6f,  0.5f, 0.0f,  // 2
-//         -0.6f,  0.5f, 0.0f   // 3
-//     };
-//     std::vector<unsigned int> idx = { 0, 1, 2,  0, 2, 3 };
-//     return buildIndexedMesh(pos, idx);
-// }
-
-// static MeshGL makeNGon(int N)
-// {
-//     // Regular N-gon centered at origin, radius r.
-//     // We triangulate using a triangle fan from the center vertex.
-//     const float r = 0.65f;
-//     const float PI = 3.14159265358979323846f;
-
-//     // positions: [center] + N ring vertices
-//     std::vector<float> pos;
-//     pos.reserve((N+1)*3);
-
-//     // center
-//     pos.push_back(0.0f); pos.push_back(0.0f); pos.push_back(0.0f);
-
-//     for(int i=0;i<N;i++)
-//     {
-//         float a = (2.0f*PI*i)/N;
-//         pos.push_back(r*std::cos(a));
-//         pos.push_back(r*std::sin(a));
-//         pos.push_back(0.0f);
-//     }
-
-//     // indices for fan: (0, i, i+1) for i=1..N-1 and wrap
-//     std::vector<unsigned int> idx;
-//     idx.reserve(N*3);
-//     for(int i=1;i<=N;i++)
-//     {
-//         unsigned int a = 0;
-//         unsigned int b = i;
-//         unsigned int c = (i % N) + 1; // wrap to 1
-//         idx.push_back(a); idx.push_back(b); idx.push_back(c);
-//     }
-
-//     return buildIndexedMesh(pos, idx);
-// }
-
 static MeshGL makeSphere(int stacks = 32, int slices = 64)
 {
     // Vertex layout: pos(3), normal(3), uv(2) = 8 floats
@@ -287,9 +226,13 @@ int main()
         {
             static int preset = 0;
             preset = (preset + 1) % 4;
-            if (preset == 0) albedo = glm::vec3(0.95f, 0.00f, 0.00f); // red
-            if (preset == 1) albedo = glm::vec3(0.00f, 0.65f, 1.00f); // blue-ish
-            if (preset == 2) albedo = glm::vec3(0.95f, 0.85f, 0.30f); // gold-ish base
+            // if (preset == 0) albedo = glm::vec3(0.95f, 0.00f, 0.00f); // red
+            // if (preset == 1) albedo = glm::vec3(0.00f, 0.65f, 1.00f); // blue-ish
+            // if (preset == 2) albedo = glm::vec3(0.95f, 0.85f, 0.30f); // gold-ish base
+            // if (preset == 3) albedo = glm::vec3(0.90f, 0.90f, 0.90f); // neutral
+            if (preset == 0) albedo = glm::vec3(0.98f, 0.82f, 0.75f); // copper RGB: (250, 208, 192)
+            if (preset == 1) albedo = glm::vec3(0.84f, 0.73f, 0.48f); // brass RGB: (214, 185, 123)
+            if (preset == 2) albedo = glm::vec3(0.80f, 0.50f, 0.20f); // bronze RGB: (205, 127, 50)
             if (preset == 3) albedo = glm::vec3(0.90f, 0.90f, 0.90f); // neutral
         }
 
